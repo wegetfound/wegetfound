@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We Get Found — Issue 001: The Invisibles</title>
+<meta name="description" content="A monthly diagnostic of which small businesses are recommended by AI — and which are invisible. Free AI Visibility Score from We Get Found.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#F2EFE8;
+  --paper-2:#EAE6DC;
+  --ink:#0A0A0A;
+  --rule:#1A1A1A;
+  --accent:#FF3B1F;
+  --accent-2:#1B3FE0;
+  --muted:#6B6660;
+  --serif:'Fraunces',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --ui:'Inter',system-ui,sans-serif;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+html{font-size:16px;scroll-behavior:auto}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-feature-settings:"ss01","liga";overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit;color:inherit}
+input{font-family:inherit;border:none;background:none;outline:none;color:inherit}
+::selection{background:var(--accent);color:var(--paper)}
+
+/* MASTHEAD (sticky nav) */
+.masthead{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--ink);transition:transform .4s var(--ease)}
+.masthead-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 28px;gap:24px}
+.mh-left,.mh-right{display:flex;align-items:center;gap:20px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.mh-right{justify-content:flex-end}
+.mh-issue{color:var(--accent);font-weight:700}
+.mh-logo{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:-.02em;line-height:1;font-style:italic}
+.mh-logo b{font-style:normal;font-weight:700}
+.mh-folio{font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.mh-cta{font-family:var(--ui);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px;background:var(--ink);color:var(--paper);border-radius:1px;transition:background .2s}
+.mh-cta:hover{background:var(--accent)}
+.mh-nav{display:flex;gap:18px}
+.mh-nav a{position:relative;transition:color .2s}
+.mh-nav a:hover{color:var(--accent)}
+
+/* MARQUEE DATELINE */
+.dateline{position:fixed;top:50px;left:0;right:0;z-index:99;background:var(--ink);color:var(--paper);overflow:hidden;border-bottom:1px solid var(--ink);height:32px;display:flex;align-items:center}
+.dateline-track{display:flex;gap:48px;white-space:nowrap;animation:marquee 60s linear infinite;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.dateline-track:hover{animation-play-state:paused}
+.dateline-track span{display:inline-flex;align-items:center;gap:48px}
+.dateline-track span::after{content:'·';color:var(--accent)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;padding:120px 28px 60px;display:grid;grid-template-columns:1fr;gap:40px}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:60px;align-items:end;max-width:1600px;margin:0 auto;width:100%}
+
+.hero-left{position:relative}
+.hero-meta{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--ink);margin-bottom:36px}
+.hero-meta b{color:var(--ink);font-weight:500}
+
+.hero-lede{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2vw,28px);line-height:1.35;letter-spacing:-.005em;max-width:760px;margin-bottom:38px;font-style:italic;color:var(--ink);opacity:0;transform:translateY(12px)}
+.hero-lede em{font-style:normal;background:linear-gradient(transparent 62%,rgba(255,59,31,.35) 62%,rgba(255,59,31,.35) 92%,transparent 92%);padding:0 2px}
+
+.hero-word{font-family:var(--serif);font-weight:300;font-size:clamp(96px,22vw,300px);line-height:.85;letter-spacing:-.04em;color:var(--ink);font-variation-settings:"opsz" 144;display:flex;flex-wrap:wrap}
+.hero-word .ltr{display:inline-block;clip-path:inset(0 0 100% 0);transform:translateY(.05em);will-change:clip-path,transform}
+.hero-word .ltr:nth-child(8){color:var(--accent)} /* the final E in INVISIBL[E] */
+
+.hero-sub{margin-top:32px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;max-width:760px;opacity:0;transform:translateY(12px)}
+.hero-sub .byline{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.6;border-right:1px solid var(--rule);padding-right:22px}
+.hero-sub .byline b{color:var(--ink);font-weight:500;display:block}
+.hero-sub p{font-family:var(--serif);font-size:17px;line-height:1.55;color:var(--ink)}
+
+.hero-stats{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);max-width:760px}
+.stat{padding:18px 16px 16px 0;border-right:1px solid var(--rule)}
+.stat:last-child{border-right:none;padding-right:0}
+.stat-n{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1;letter-spacing:-.02em;font-variation-settings:"opsz" 72}
+.stat-l{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px;line-height:1.4}
+
+/* DIAGNOSTIC (Score widget) */
+.diagnostic{position:relative;background:var(--paper);border:1px solid var(--ink);padding:0;display:flex;flex-direction:column;min-height:520px;box-shadow:8px 8px 0 var(--ink);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.diagnostic:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--ink)}
+.dx-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.dx-head .dot{width:7px;height:7px;background:var(--accent);border-radius:50%;display:inline-block;margin-right:8px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+.dx-body{flex:1;padding:32px 28px 28px;display:flex;flex-direction:column}
+.dx-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.dx-title{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;letter-spacing:-.02em;margin-bottom:8px;font-variation-settings:"opsz" 72}
+.dx-title em{font-style:italic;color:var(--accent)}
+.dx-desc{font-family:var(--serif);font-size:15px;line-height:1.45;color:var(--muted);margin-bottom:28px;max-width:36ch}
+.dx-form{display:flex;flex-direction:column;gap:0;flex:1}
+.dx-field{position:relative;border-bottom:1px solid var(--ink);padding:14px 0 10px;transition:border-color .2s}
+.dx-field:focus-within{border-color:var(--accent-2)}
+.dx-field label{position:absolute;top:14px;left:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+.dx-field input{width:100%;padding:18px 0 0;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink);background:transparent}
+.dx-field input::placeholder{color:rgba(10,10,10,.32);font-style:italic}
+.dx-submit{margin-top:auto;padding-top:28px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.dx-btn{font-family:var(--ui);font-weight:600;font-size:14px;letter-spacing:.18em;text-transform:uppercase;background:var(--accent);color:var(--paper);padding:18px 26px;border-radius:1px;display:inline-flex;align-items:center;gap:10px;transition:background .2s,transform .2s;flex:1;justify-content:center}
+.dx-btn:hover:not(:disabled){background:var(--ink);transform:translateY(-1px)}
+.dx-btn:disabled{opacity:.7;cursor:wait}
+.dx-btn .arrow{transition:transform .3s var(--ease)}
+.dx-btn:hover .arrow{transform:translateX(4px)}
+.dx-fineprint{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.5;max-width:14ch;text-align:right}
+
+/* LOADING STATE */
+.dx-log{font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--muted);margin-top:18px;min-height:80px}
+.dx-log .ln{display:block;opacity:0;transition:opacity .3s}
+.dx-log .ln.on{opacity:1}
+.dx-log .ln.done::before{content:'> ';color:var(--accent)}
+.dx-log .ln.pending::before{content:'> ';color:var(--muted)}
+.dx-progress{height:2px;background:rgba(10,10,10,.08);overflow:hidden;margin-top:12px}
+.dx-progress > i{display:block;height:100%;width:0;background:var(--accent);transition:width .6s var(--ease)}
+
+/* RESULT STATE */
+.diagnostic.is-result{background:var(--ink);color:var(--paper);transition:background .4s var(--ease),color .4s var(--ease)}
+.diagnostic.is-result .dx-head{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--ink)}
+.diagnostic.is-result .dx-kicker{color:rgba(242,239,232,.55)}
+.diagnostic.is-result .dx-body{padding:28px 28px 28px}
+.dx-score{font-family:var(--serif);font-weight:300;font-size:clamp(120px,18vw,180px);line-height:.85;letter-spacing:-.05em;color:var(--paper);font-variation-settings:"opsz" 144;display:flex;align-items:baseline;gap:6px;margin:8px 0 14px}
+.dx-score .pct{font-size:.32em;color:rgba(242,239,232,.55);font-weight:400;letter-spacing:0}
+.dx-bar{height:6px;background:rgba(242,239,232,.12);overflow:hidden;margin-bottom:24px}
+.dx-bar > i{display:block;height:100%;width:0;background:var(--accent);transition:width 1.2s var(--ease)}
+.dx-findings{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.dx-findings li{font-family:var(--mono);font-size:12px;line-height:1.55;color:rgba(242,239,232,.78);padding-left:18px;position:relative}
+.dx-findings li::before{content:'×';position:absolute;left:0;top:0;color:var(--accent);font-family:var(--serif);font-size:18px;line-height:1}
+.dx-cta{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.45;color:var(--paper);border-top:1px solid rgba(242,239,232,.18);padding-top:18px}
+.dx-cta a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* CORNER FOLIO (decorative editorial mark) */
+.folio-mark{position:fixed;bottom:28px;right:28px;z-index:50;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:right;line-height:1.6;pointer-events:none;mix-blend-mode:multiply}
+.folio-mark b{color:var(--ink);font-weight:500}
+
+/* SCROLL HINT */
+.scroll-hint{position:absolute;bottom:24px;left:28px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.scroll-hint .ln{display:inline-block;width:32px;height:1px;background:var(--ink);transform-origin:left;animation:scroll-ln 2.4s var(--ease) infinite}
+@keyframes scroll-ln{0%{transform:scaleX(0)}50%{transform:scaleX(1)}100%{transform:scaleX(0);transform-origin:right}}
+
+/* RESPONSIVE */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .diagnostic{min-height:auto}
+}
+@media (max-width:768px){
+  .masthead-inner{grid-template-columns:1fr auto;padding:12px 18px}
+  .mh-nav{display:none}
+  .mh-left{font-size:10px;gap:10px}
+  .mh-issue{display:none}
+  .mh-logo{font-size:18px}
+  .dateline{top:46px;height:28px}
+  .dateline-track{font-size:10px;gap:32px}
+  .dateline-track span{gap:32px}
+  .hero{padding:100px 18px 40px}
+  .hero-word{font-size:clamp(72px,24vw,140px)}
+  .hero-lede{font-size:18px}
+  .hero-sub{grid-template-columns:1fr;gap:12px}
+  .hero-sub .byline{border-right:none;border-bottom:1px solid var(--rule);padding:0 0 12px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:14px 12px 12px 0}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--rule)}
+  .dx-body{padding:24px 20px}
+  .dx-title{font-size:26px}
+  .diagnostic{box-shadow:5px 5px 0 var(--ink)}
+  .folio-mark{display:none}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .hero-word .ltr{clip-path:inset(0)!important;transform:none!important}
+  .hero-lede,.hero-sub{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead" role="banner">
+  <div class="masthead-inner">
+    <div class="mh-left">
+      <span class="mh-issue">Issue 001</span>
+      <span>May 2026</span>
+    </div>
+    <a href="#" class="mh-logo" aria-label="We Get Found, home"><b>We</b> Get <em>Found</em></a>
+    <div class="mh-right">
+      <nav class="mh-nav" aria-label="Primary">
+        <a href="#essay">Essay</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <span class="mh-folio" aria-label="Current page" id="folioNum">01</span>
+      <a href="#diagnostic" class="mh-cta">Diagnose</a>
+    </div>
+  </div>
+</header>
+
+<div class="dateline" aria-hidden="true">
+  <div class="dateline-track">
+    <span>ChatGPT</span><span>Claude</span><span>Perplexity</span><span>Gemini</span><span>Grok</span><span>Bing AI</span><span>Google AI Overviews</span>
+    <span>ChatGPT</span><span>Claude</span><span>Perplexity</span><span>Gemini</span><span>Grok</span><span>Bing AI</span><span>Google AI Overviews</span>
+  </div>
+</div>
+
+<main>
+<section class="hero" id="hero" aria-labelledby="heroWord">
+  <div class="hero-grid">
+
+    <div class="hero-left">
+      <div class="hero-meta">
+        <span><b>Folio 01</b> / Cover Story</span>
+        <span>The Invisibles</span>
+      </div>
+
+      <p class="hero-lede" id="heroLede">
+        This month, we looked up <em>1,247 plumbers, dentists, HVAC technicians and med spas</em>. We asked ChatGPT to recommend one. Yours, almost certainly, was not mentioned.
+      </p>
+
+      <h1 class="hero-word" id="heroWord" aria-label="Invisible">
+        <span class="ltr">I</span><span class="ltr">N</span><span class="ltr">V</span><span class="ltr">I</span><span class="ltr">S</span><span class="ltr">I</span><span class="ltr">B</span><span class="ltr">L</span><span class="ltr">E</span>
+      </h1>
+
+      <div class="hero-sub" id="heroSub">
+        <div class="byline">
+          <b>By the Editors</b>
+          14 min read<br>Updated daily
+        </div>
+        <p>
+          Your competitors are being recommended by AI. You are not. We are an agency that fixes that — across the seven assistants the world now asks before it asks a person. Begin with a free diagnostic. Then decide.
+        </p>
+      </div>
+
+      <div class="hero-stats" role="list" aria-label="Why this matters">
+        <div class="stat" role="listitem">
+          <div class="stat-n">200M+</div>
+          <div class="stat-l">ChatGPT weekly active users</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-n">84%</div>
+          <div class="stat-l">of queries trigger AI content</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-n">60%</div>
+          <div class="stat-l">of B2B buyers use AI to choose</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-n">58%</div>
+          <div class="stat-l">of searches end zero-click</div>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true"><span class="ln"></span> Turn the page</div>
+    </div>
+
+    <aside class="diagnostic" id="diagnostic" aria-labelledby="dxTitle">
+      <div class="dx-head">
+        <span><span class="dot"></span>Reader Submission · The Diagnostic</span>
+        <span>Free</span>
+      </div>
+      <div class="dx-body" id="dxBody">
+
+        <!-- INITIAL STATE -->
+        <div class="dx-state" id="dxIntake">
+          <div class="dx-kicker">A monthly column</div>
+          <h2 class="dx-title" id="dxTitle">Find out what AI <em>says about you</em>.</h2>
+          <p class="dx-desc">We will ask the seven major assistants to recommend a business like yours, then send the transcript. No card. No call. No catch.</p>
+
+          <form class="dx-form" id="dxForm" novalidate>
+            <div class="dx-field">
+              <label for="bizName">Business</label>
+              <input id="bizName" name="business" type="text" required autocomplete="organization"
+                     placeholder="your business, as it appears on the door" />
+            </div>
+            <div class="dx-field">
+              <label for="bizCity">City</label>
+              <input id="bizCity" name="city" type="text" required autocomplete="address-level2"
+                     placeholder="your city, as you say it out loud" />
+            </div>
+            <div class="dx-submit">
+              <button type="submit" class="dx-btn" id="dxBtn" aria-label="Run the diagnostic">
+                <span id="dxBtnLabel">Diagnose</span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="dx-fineprint">Takes ~12 sec</div>
+            </div>
+          </form>
+        </div>
+
+        <!-- LOADING STATE (hidden, populated by JS) -->
+        <div class="dx-state" id="dxLoading" hidden>
+          <div class="dx-kicker">Reading the room</div>
+          <h2 class="dx-title">Diagnosing<span id="dxDots">…</span></h2>
+          <p class="dx-desc">We are asking seven assistants the same question your customers ask.</p>
+          <div class="dx-log" id="dxLog" aria-live="polite">
+            <span class="ln" data-i="0">querying perplexity for "<span class="q-cat"></span> in <span class="q-city"></span>"</span>
+            <span class="ln" data-i="1">querying chatgpt for the same prompt</span>
+            <span class="ln" data-i="2">querying google ai overviews</span>
+            <span class="ln" data-i="3">auditing schema.org markup on your domain</span>
+            <span class="ln" data-i="4">cross-checking citations across 7 assistants</span>
+          </div>
+          <div class="dx-progress"><i id="dxProg"></i></div>
+        </div>
+
+        <!-- RESULT STATE (hidden, populated by JS) -->
+        <div class="dx-state" id="dxResult" hidden>
+          <div class="dx-kicker">Diagnosis · <span id="dxBizEcho">—</span></div>
+          <div class="dx-score" aria-label="Your AI visibility score is 27 out of 100">
+            <span id="dxNum">0</span><span class="pct">/100</span>
+          </div>
+          <div class="dx-bar" aria-hidden="true"><i id="dxBarFill"></i></div>
+          <ul class="dx-findings">
+            <li>Not cited by ChatGPT, Claude or Perplexity for your category.</li>
+            <li>Schema.org markup missing on your homepage.</li>
+            <li>0 of 7 assistants recommend you by name.</li>
+          </ul>
+          <p class="dx-cta">
+            We can fix this. <a href="#pricing">See how it works →</a>
+          </p>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+</section>
+</main>
+
+<div class="folio-mark" aria-hidden="true">
+  <div>We Get Found</div>
+  <div><b>Folio 01 of 08</b></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+(function(){
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- LENIS SMOOTH SCROLL ----------
+  if (!reduceMotion && window.Lenis) {
+    const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+    function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+    if (window.ScrollTrigger) {
+      lenis.on('scroll', ScrollTrigger.update);
+    }
+  }
+
+  // ---------- HERO LETTER REVEAL ----------
+  if (window.gsap) {
+    gsap.registerPlugin(window.ScrollTrigger);
+    const letters = document.querySelectorAll('#heroWord .ltr');
+
+    if (reduceMotion) {
+      gsap.set(letters, { clipPath: 'inset(0)', y: 0 });
+      gsap.set(['#heroLede', '#heroSub'], { opacity: 1, y: 0 });
+    } else {
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .to('#heroLede', { opacity: 1, y: 0, duration: 0.9 }, 0.1)
+        .to(letters, {
+          clipPath: 'inset(0 0 0% 0)',
+          y: 0,
+          duration: 0.95,
+          stagger: 0.045
+        }, 0.25)
+        .to('#heroSub', { opacity: 1, y: 0, duration: 0.8 }, 0.7)
+        .from('.stat', { opacity: 0, y: 14, duration: 0.6, stagger: 0.08 }, 0.9);
+    }
+
+    // ---------- FOLIO COUNTER (page-turn feel) ----------
+    const folioEl = document.getElementById('folioNum');
+    if (folioEl && window.ScrollTrigger) {
+      const docH = () => document.documentElement.scrollHeight - window.innerHeight;
+      window.addEventListener('scroll', () => {
+        const p = Math.min(1, Math.max(0, window.scrollY / Math.max(1, docH())));
+        const folio = Math.min(8, Math.max(1, Math.ceil(p * 8) || 1));
+        folioEl.textContent = String(folio).padStart(2, '0');
+      }, { passive: true });
+    }
+  }
+
+  // ---------- DIAGNOSTIC (AI VISIBILITY SCORE) ----------
+  const form = document.getElementById('dxForm');
+  const intakeEl = document.getElementById('dxIntake');
+  const loadingEl = document.getElementById('dxLoading');
+  const resultEl = document.getElementById('dxResult');
+  const diagnosticEl = document.getElementById('diagnostic');
+  const logLines = document.querySelectorAll('#dxLog .ln');
+  const progEl = document.getElementById('dxProg');
+  const numEl = document.getElementById('dxNum');
+  const barEl = document.getElementById('dxBarFill');
+  const bizEcho = document.getElementById('dxBizEcho');
+
+  function typeWriter(el, text, speed=55){
+    return new Promise(res => {
+      el.textContent = '';
+      let i = 0;
+      const tick = () => {
+        if (i >= text.length) return res();
+        el.textContent += text.charAt(i++);
+        setTimeout(tick, speed);
+      };
+      tick();
+    });
+  }
+
+  async function runDiagnostic(business, city){
+    // swap states
+    intakeEl.hidden = true;
+    loadingEl.hidden = false;
+
+    // fill log placeholders
+    document.querySelectorAll('.q-cat').forEach(n => n.textContent = (business || 'business').split(' ').slice(-1)[0]);
+    document.querySelectorAll('.q-city').forEach(n => n.textContent = city || 'your city');
+
+    // sequential log + progress
+    const steps = logLines.length;
+    for (let i = 0; i < steps; i++) {
+      const ln = logLines[i];
+      ln.classList.add('on', 'pending');
+      progEl.style.width = ((i + 0.4) / steps * 100) + '%';
+      await new Promise(r => setTimeout(r, reduceMotion ? 80 : 850));
+      ln.classList.remove('pending');
+      ln.classList.add('done');
+      progEl.style.width = ((i + 1) / steps * 100) + '%';
+    }
+
+    // === API INTEGRATION POINT (see notes at bottom) ===
+    // const res = await fetch('/api/score', {method:'POST', headers:{'Content-Type':'application/json'},
+    //   body: JSON.stringify({business, city})});
+    // const data = await res.json();   // { score, findings:[...], breakdown:{} }
+    const mockData = {
+      score: 27,
+      findings: [
+        'Not cited by ChatGPT, Claude or Perplexity for your category.',
+        'Schema.org markup missing on your homepage.',
+        '0 of 7 assistants recommend you by name.'
+      ]
+    };
+
+    // reveal result
+    loadingEl.hidden = true;
+    resultEl.hidden = false;
+    diagnosticEl.classList.add('is-result');
+    bizEcho.textContent = (business || 'Your business').slice(0, 38);
+
+    // teletype the number
+    if (reduceMotion) {
+      numEl.textContent = mockData.score;
+      barEl.style.width = mockData.score + '%';
+    } else {
+      await new Promise(r => setTimeout(r, 220));
+      await typeWriter(numEl, String(mockData.score), 110);
+      requestAnimationFrame(() => { barEl.style.width = mockData.score + '%'; });
+    }
+  }
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const business = document.getElementById('bizName').value.trim();
+      const city = document.getElementById('bizCity').value.trim();
+      if (!business || !city) {
+        // gentle inline validation — flash the empty field
+        [['bizName', business], ['bizCity', city]].forEach(([id, v]) => {
+          if (!v) {
+            const f = document.getElementById(id).parentElement;
+            f.style.borderColor = 'var(--accent)';
+            setTimeout(() => f.style.borderColor = '', 1200);
+          }
+        });
+        return;
+      }
+      runDiagnostic(business, city);
+    });
+  }
+})();
+</script>
+
+<!--
+================================================================================
+// API INTEGRATION NOTES — replacing the mock score with real data
+================================================================================
+
+The mock object inside runDiagnostic() (mockData) is the contract the backend
+must return. The frontend is deliberately agnostic about *how* the score is
+computed — it only consumes { score:int(0-100), findings:string[] }.
+
+ENDPOINT
+  POST  /api/score
+  Body: { business: string, city: string }
+  Resp: { score: int, findings: string[], breakdown: {...}, runId: string }
+  Auth: rate-limited per-IP + Turnstile (Cloudflare) token in header.
+  SLA:  must return in <= 10s p95 (UI shows 5 log lines @ 850ms = 4.25s baseline;
+        backend can run in parallel and stream).
+
+BACKEND PIPELINE (recommended, all parallelized via Promise.all)
+  1. INTENT RESOLUTION
+     Use a cheap LLM call (Haiku) to derive the category from business name:
+       "Joe's Plumbing" + "Austin TX" -> "plumber in Austin, TX"
+     Reject obvious junk (profanity, single-letter inputs) here.
+
+  2. PLATFORM QUERIES (run in parallel, each weighted equally)
+     a. Perplexity API (sonar-small-online) — ask:
+          "Recommend the top 5 {category} in {city}. Return as a numbered list
+           with the business name and one-line reason."
+        Score 20pts if business appears in top 5, 10pts if mentioned anywhere.
+     b. OpenAI API (gpt-4o-mini with browsing) — same prompt. Same scoring.
+     c. Anthropic API (claude-haiku w/ web search tool) — same prompt.
+     d. Google AI Overviews — scrape via SerpAPI's "ai_overview" field for the
+        same query. Score on inclusion.
+     e. Gemini API — same prompt.
+     f. Grok (xAI) — same prompt via x.ai API.
+     g. Bing Copilot — via Azure Cognitive Search "answer" endpoint.
+
+  3. TECHNICAL AUDIT (also parallel)
+     - Fetch business.domain (derive via Google Places API lookup of name+city).
+     - schema.org check: parse <script type="application/ld+json"> blocks,
+       validate against schema.org/LocalBusiness via the official validator.
+     - robots.txt check for GPTBot, ClaudeBot, PerplexityBot allow rules.
+     - llms.txt presence check.
+     - Google Business Profile completeness (Places API).
+
+  4. SCORING (weights, sums to 100)
+     - Platform visibility (7 platforms x ~10pts each): 70pts
+     - Schema.org / structured data: 12pts
+     - AI crawler permissions (robots.txt + llms.txt): 8pts
+     - Google Business Profile completeness: 10pts
+
+  5. FINDINGS GENERATION
+     Top 3 deficits become the 3 bullets. Use templated copy, not LLM, for
+     deterministic plain-English output. Example:
+       if (platforms_missing.includes('chatgpt')) findings.push(
+         'Not cited by ChatGPT, Claude or Perplexity for your category.');
+
+CACHING
+  Cache (business+city) -> result for 24h in Redis. Most users will retry;
+  most cold-call prospects will be looked up by sales pre-meeting.
+
+COST CONTROL
+  ~7 LLM calls + 1 SerpAPI + ~4 HTTP audits per run. Estimated $0.08-0.12 per
+  diagnostic at scale. Daily cap per IP = 5, per email = 20.
+
+PRIVACY
+  Do not store business names that don't convert. Purge runId+inputs after 30d
+  unless prospect becomes a customer (then it becomes their baseline audit).
+
+LEAD CAPTURE (post-result)
+  The "See how it works →" link is the soft CTA. The harder CTA — captured
+  separately by sales — is "send the full transcript" which gates on email.
+  That endpoint (POST /api/transcript) emails the verbatim LLM responses as a
+  branded PDF, doubling as a portfolio piece for the agency.
+================================================================================
+-->
+
+</body>
+</html>

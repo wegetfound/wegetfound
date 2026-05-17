@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="We Get Found — AI Optimization for small businesses. Get recommended by ChatGPT, Claude, Perplexity, Gemini, Grok, Bing AI, and Google AI Overviews.">
+<title>We Get Found — While you slept, AI recommended someone else.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0A0B0D;
+  --ash:#1B1D22;
+  --paper:#F4EFE6;
+  --fog:#9AA0A6;
+  --fog-dim:#5A5E66;
+  --signal:#FF4A1C;
+  --gold:#C9A55A;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+  --ease-pwr:cubic-bezier(0.16,1,0.3,1);
+}
+html{font-size:16px;background:var(--ink);scroll-behavior:auto}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;cursor:none}
+@media (pointer:coarse){body{cursor:auto}}
+img{display:block;max-width:100%;height:auto}
+a,button{color:inherit;text-decoration:none;border:none;background:none;font-family:inherit;cursor:none}
+@media (pointer:coarse){a,button{cursor:auto}}
+::selection{background:var(--signal);color:var(--paper)}
+::-webkit-scrollbar{width:0}
+
+/* CURSOR */
+.cursor{position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--paper);pointer-events:none;z-index:9998;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width 0.3s var(--ease),height 0.3s var(--ease),background 0.3s}
+.cursor.hover{width:64px;height:64px;background:var(--signal);mix-blend-mode:normal}
+.cursor-label{position:fixed;top:0;left:0;font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--paper);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:0;text-transform:uppercase;transition:opacity 0.25s}
+.cursor.hover + .cursor-label{opacity:1}
+@media (pointer:coarse){.cursor,.cursor-label{display:none}}
+
+/* PRELOADER */
+#preloader{position:fixed;inset:0;z-index:9990;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+.pl-mark{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4vw,44px);color:var(--paper);letter-spacing:-0.02em;opacity:0}
+.pl-mark em{font-style:italic;color:var(--signal);font-weight:700}
+.pl-bar{width:180px;height:1px;background:rgba(244,239,230,0.1);overflow:hidden}
+.pl-fill{height:100%;width:0%;background:var(--signal);transition:width 0.1s linear}
+.pl-caption{font-family:var(--mono);font-size:10px;color:var(--fog-dim);letter-spacing:0.2em;text-transform:uppercase;opacity:0}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:24px 44px;display:flex;align-items:center;justify-content:space-between;transition:background 0.4s,backdrop-filter 0.4s,padding 0.4s,border-color 0.4s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(10,11,13,0.78);backdrop-filter:blur(18px);border-color:rgba(244,239,230,0.06);padding:16px 44px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand-mark{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--paper);letter-spacing:-0.02em;font-variant:small-caps}
+.brand-dot{width:5px;height:5px;border-radius:50%;background:var(--signal)}
+.nav-links{display:flex;gap:38px;align-items:center}
+.nav-links a{font-size:13px;font-weight:500;color:var(--fog);letter-spacing:0.02em;transition:color 0.25s}
+.nav-links a:hover{color:var(--paper)}
+.nav-meta{display:flex;align-items:center;gap:24px;font-family:var(--mono);font-size:10px;color:var(--fog-dim);letter-spacing:0.18em;text-transform:uppercase}
+.nav-meta .live{display:inline-flex;align-items:center;gap:8px}
+.nav-meta .live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 0 rgba(255,74,28,0.7);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,74,28,0.6)}70%{box-shadow:0 0 0 10px rgba(255,74,28,0)}100%{box-shadow:0 0 0 0 rgba(255,74,28,0)}}
+.burger{display:none;flex-direction:column;gap:5px;padding:6px;cursor:none}
+.burger span{display:block;width:24px;height:1.5px;background:var(--paper)}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 44px 60px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background-image:url('https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=2400&q=80&auto=format&fit=crop');background-size:cover;background-position:center 30%;filter:grayscale(0.6) brightness(0.45) contrast(1.1)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,13,0.55) 0%,rgba(10,11,13,0.35) 30%,rgba(10,11,13,0.7) 70%,rgba(10,11,13,0.96) 100%)}
+.hero-grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+
+.hero-frame{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr 1fr;gap:80px;align-items:end;max-width:1480px;margin:0 auto;width:100%}
+
+.hero-eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;color:var(--fog);letter-spacing:0.24em;text-transform:uppercase;margin-bottom:36px;opacity:0;transform:translateY(8px)}
+.hero-eyebrow::before{content:'';display:block;width:36px;height:1px;background:var(--signal)}
+
+.hero-title{font-family:var(--serif);font-weight:500;font-size:clamp(44px,7.4vw,128px);line-height:0.98;letter-spacing:-0.025em;color:var(--paper);margin-bottom:34px;font-variation-settings:"opsz" 144}
+.hero-title .line{display:block;overflow:hidden;padding-bottom:0.06em}
+.hero-title .line-inner{display:block;transform:translateY(110%)}
+.hero-title em{font-style:italic;color:var(--signal);font-weight:700}
+
+.hero-sub{font-size:clamp(16px,1.4vw,19px);line-height:1.65;color:var(--fog);max-width:520px;margin-bottom:0;opacity:0;transform:translateY(12px)}
+.hero-sub strong{color:var(--paper);font-weight:500}
+
+/* SCORE WIDGET */
+.score-card{position:relative;background:rgba(27,29,34,0.6);backdrop-filter:blur(20px);border:1px solid rgba(244,239,230,0.08);padding:36px 36px 32px;border-radius:2px;opacity:0;transform:translateY(20px)}
+.score-card::before{content:'';position:absolute;top:-1px;left:-1px;right:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--signal),transparent);opacity:0.5}
+.score-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:26px}
+.score-eyebrow{font-family:var(--mono);font-size:10px;color:var(--signal);letter-spacing:0.22em;text-transform:uppercase}
+.score-head h3{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.2;color:var(--paper);margin-top:6px;letter-spacing:-0.01em}
+.score-cost{font-family:var(--mono);font-size:10px;color:var(--fog-dim);letter-spacing:0.18em;text-transform:uppercase;text-align:right;line-height:1.6}
+.score-cost strong{color:var(--paper);display:block;font-weight:500;font-size:11px}
+
+.score-form{display:flex;flex-direction:column;gap:14px}
+.field{position:relative}
+.field label{position:absolute;top:14px;left:0;font-family:var(--mono);font-size:10px;color:var(--fog-dim);letter-spacing:0.18em;text-transform:uppercase;pointer-events:none;transition:all 0.3s var(--ease)}
+.field input{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(244,239,230,0.18);padding:32px 0 12px;font-family:var(--sans);font-size:16px;color:var(--paper);outline:none;transition:border-color 0.3s}
+.field input:focus,.field input:not(:placeholder-shown){border-bottom-color:var(--signal)}
+.field input:focus + label,.field input:not(:placeholder-shown) + label{top:0;font-size:9px;color:var(--signal)}
+
+.score-run{margin-top:22px;display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--signal);color:var(--paper);padding:18px 22px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;transition:background 0.25s,transform 0.25s;border-radius:1px}
+.score-run:hover{background:#FF5C32;transform:translateY(-1px)}
+.score-run:disabled{opacity:0.6;cursor:not-allowed}
+.score-run svg{width:14px;height:14px;transition:transform 0.3s var(--ease)}
+.score-run:hover svg{transform:translateX(4px)}
+
+.score-meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-family:var(--mono);font-size:10px;color:var(--fog-dim);letter-spacing:0.15em;text-transform:uppercase}
+.score-meta .platforms{display:flex;gap:6px}
+.score-meta .platforms span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--fog-dim)}
+
+/* LOADING STATE */
+.score-loading{display:none;flex-direction:column;gap:10px;margin-top:24px;min-height:120px;justify-content:center}
+.load-line{font-family:var(--mono);font-size:12px;color:var(--fog);letter-spacing:0.06em;display:flex;align-items:center;gap:14px;opacity:0;transform:translateY(8px);transition:all 0.4s var(--ease)}
+.load-line.active{opacity:1;transform:translateY(0)}
+.load-line.done{color:var(--fog-dim)}
+.load-line .tick{width:10px;height:10px;border-radius:50%;border:1px solid var(--fog-dim);position:relative;flex-shrink:0}
+.load-line.done .tick{background:var(--signal);border-color:var(--signal)}
+.load-line.done .tick::after{content:'';position:absolute;inset:2px;background:var(--ink);border-radius:50%}
+.load-bar{height:1px;background:rgba(244,239,230,0.08);margin-top:6px;overflow:hidden}
+.load-bar-fill{height:100%;width:0%;background:var(--signal);transition:width 0.4s linear}
+
+/* RESULT STATE */
+.score-result{display:none;flex-direction:column;gap:24px;margin-top:24px}
+.result-number{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-weight:700}
+.result-number .num{font-size:96px;line-height:0.9;color:var(--signal);letter-spacing:-0.03em;font-variation-settings:"opsz" 144}
+.result-number .of{font-size:24px;color:var(--fog);font-weight:500;font-style:italic}
+.result-verdict{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.45;color:var(--paper);font-weight:500;letter-spacing:-0.005em}
+.result-bars{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.rbar{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.rbar-label{font-family:var(--mono);font-size:10px;color:var(--fog);letter-spacing:0.14em;text-transform:uppercase}
+.rbar-val{font-family:var(--mono);font-size:10px;color:var(--paper);letter-spacing:0.1em}
+.rbar-track{grid-column:1/-1;height:2px;background:rgba(244,239,230,0.08);overflow:hidden}
+.rbar-fill{height:100%;width:0%;background:var(--signal);transition:width 1.2s var(--ease)}
+.rbar.weak .rbar-fill{background:var(--signal)}
+.rbar.mid .rbar-fill{background:var(--gold)}
+.result-cta{display:flex;align-items:center;justify-content:space-between;background:var(--paper);color:var(--ink);padding:18px 22px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;transition:transform 0.25s,background 0.25s;border-radius:1px;margin-top:8px}
+.result-cta:hover{transform:translateY(-1px);background:#FFFFFF}
+
+/* HERO FOOTER ROW */
+.hero-foot{position:relative;z-index:2;max-width:1480px;margin:64px auto 0;width:100%;display:flex;justify-content:space-between;align-items:flex-end;padding-top:32px;border-top:1px solid rgba(244,239,230,0.08);opacity:0}
+.foot-stat{font-family:var(--mono);font-size:11px;color:var(--fog);letter-spacing:0.14em;text-transform:uppercase;line-height:1.7;max-width:280px}
+.foot-stat strong{color:var(--paper);font-weight:500;font-family:var(--serif);font-size:24px;letter-spacing:-0.01em;text-transform:none;display:block;margin-bottom:4px;font-style:italic}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;color:var(--fog-dim);letter-spacing:0.2em;text-transform:uppercase}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,var(--fog),transparent);animation:scroll-anim 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes scroll-anim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* RESPONSIVE */
+@media (max-width:1024px){
+  .hero-frame{grid-template-columns:1fr;gap:48px}
+  .hero-foot{flex-direction:column;align-items:flex-start;gap:32px}
+  .nav-links{display:none}
+  .nav-meta{display:none}
+  .burger{display:flex}
+}
+@media (max-width:640px){
+  nav{padding:18px 22px}
+  nav.scrolled{padding:14px 22px}
+  #hero{padding:100px 22px 40px}
+  .hero-frame{gap:40px}
+  .hero-eyebrow{margin-bottom:24px;font-size:10px}
+  .hero-title{font-size:clamp(40px,11vw,64px);margin-bottom:24px;line-height:1.02}
+  .hero-sub{font-size:15px}
+  .score-card{padding:26px 22px 24px}
+  .score-head{flex-direction:column;gap:10px}
+  .score-cost{text-align:left}
+  .result-number .num{font-size:72px}
+  .result-verdict{font-size:16px}
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}
+  .hero-title .line-inner{transform:none}
+  .hero-eyebrow,.hero-sub,.score-card,.hero-foot{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-label" id="cursorLabel" aria-hidden="true"></div>
+
+<!-- PRELOADER -->
+<div id="preloader" role="status" aria-label="Loading">
+  <div class="pl-mark" id="plMark">We Get <em>Found</em></div>
+  <div class="pl-bar"><div class="pl-fill" id="plFill"></div></div>
+  <div class="pl-caption" id="plCaption">Indexing the answer layer</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav" aria-label="Primary">
+  <div class="brand">
+    <span class="brand-dot" aria-hidden="true"></span>
+    <span class="brand-mark">We Get Found</span>
+  </div>
+  <div class="nav-links">
+    <a href="#how">The Method</a>
+    <a href="#proof">Evidence</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#book">Book a Call</a>
+  </div>
+  <div class="nav-meta">
+    <span class="live">Live · 7 AI Platforms</span>
+  </div>
+  <button class="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero" aria-label="Hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+
+  <div class="hero-frame">
+    <!-- LEFT: NARRATIVE -->
+    <div class="hero-copy">
+      <div class="hero-eyebrow" id="heroEyebrow">
+        <span>Scene 01 — The Quiet Problem</span>
+      </div>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="line"><span class="line-inner">While you slept,</span></span>
+        <span class="line"><span class="line-inner">AI recommended</span></span>
+        <span class="line"><span class="line-inner"><em>someone else.</em></span></span>
+      </h1>
+      <p class="hero-sub" id="heroSub">
+        Two hundred million people will ask ChatGPT something this week. <strong>84% of those questions trigger an AI-generated answer.</strong> Your name appears in none of them — yet. We fix that across all seven platforms your customers already trust.
+      </p>
+    </div>
+
+    <!-- RIGHT: SCORE WIDGET -->
+    <aside class="score-card" id="scoreCard" aria-label="AI Visibility Score">
+      <div class="score-head">
+        <div>
+          <div class="score-eyebrow">AI Visibility Score</div>
+          <h3>See where you stand inside the answer layer.</h3>
+        </div>
+        <div class="score-cost">
+          <strong>Free</strong>
+          30 seconds
+        </div>
+      </div>
+
+      <!-- INPUT STATE -->
+      <form class="score-form" id="scoreForm" autocomplete="off">
+        <div class="field">
+          <input type="text" id="biz" placeholder=" " required aria-required="true">
+          <label for="biz">Your business name</label>
+        </div>
+        <div class="field">
+          <input type="text" id="city" placeholder=" " required aria-required="true">
+          <label for="city">City &amp; state</label>
+        </div>
+
+        <button type="submit" class="score-run" id="runBtn" data-cursor="run">
+          <span>Run my score</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+
+        <div class="score-meta">
+          <span>No card · No spam</span>
+          <span class="platforms" aria-label="7 platforms scanned"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        </div>
+      </form>
+
+      <!-- LOADING STATE -->
+      <div class="score-loading" id="scoreLoading" aria-live="polite">
+        <div class="load-line" data-step="0"><span class="tick"></span><span>Asking ChatGPT about your category…</span></div>
+        <div class="load-line" data-step="1"><span class="tick"></span><span>Querying Perplexity citations…</span></div>
+        <div class="load-line" data-step="2"><span class="tick"></span><span>Checking Google AI Overviews…</span></div>
+        <div class="load-line" data-step="3"><span class="tick"></span><span>Auditing your schema markup…</span></div>
+        <div class="load-bar"><div class="load-bar-fill" id="loadBarFill"></div></div>
+      </div>
+
+      <!-- RESULT STATE -->
+      <div class="score-result" id="scoreResult" aria-live="polite">
+        <div class="result-number">
+          <span class="num" id="resultNum">0</span>
+          <span class="of">/ 100</span>
+        </div>
+        <p class="result-verdict" id="resultVerdict">Three competitors are being recommended ahead of you. The good news: this is fixable in 30 days.</p>
+        <div class="result-bars">
+          <div class="rbar weak">
+            <span class="rbar-label">Citations found</span>
+            <span class="rbar-val">2 / 47</span>
+            <div class="rbar-track"><div class="rbar-fill" data-width="12"></div></div>
+          </div>
+          <div class="rbar weak">
+            <span class="rbar-label">Schema health</span>
+            <span class="rbar-val">Partial</span>
+            <div class="rbar-track"><div class="rbar-fill" data-width="34"></div></div>
+          </div>
+          <div class="rbar mid">
+            <span class="rbar-label">Answer-block coverage</span>
+            <span class="rbar-val">Low</span>
+            <div class="rbar-track"><div class="rbar-fill" data-width="22"></div></div>
+          </div>
+          <div class="rbar weak">
+            <span class="rbar-label">Competitor lead</span>
+            <span class="rbar-val">−3 places</span>
+            <div class="rbar-track"><div class="rbar-fill" data-width="18"></div></div>
+          </div>
+        </div>
+        <a href="#book" class="result-cta" data-cursor="see">
+          <span>See your 30-day plan</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="hero-foot" id="heroFoot">
+    <div class="foot-stat">
+      <strong>200M+</strong>
+      Weekly ChatGPT users asking for recommendations
+    </div>
+    <div class="foot-stat">
+      <strong>84%</strong>
+      Of queries now trigger AI-generated answers
+    </div>
+    <div class="foot-stat">
+      <strong>58%</strong>
+      Of searches end without a single click
+    </div>
+    <div class="scroll-cue" aria-hidden="true">
+      <span>Scroll</span>
+      <span class="scroll-line"></span>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ===== PRELOADER =====
+(function(){
+  const fill = document.getElementById('plFill');
+  const mark = document.getElementById('plMark');
+  const cap = document.getElementById('plCaption');
+  requestAnimationFrame(()=>{
+    mark.style.transition='opacity 0.6s ease, transform 0.8s ease';
+    mark.style.opacity='1'; mark.style.transform='translateY(0)';
+    cap.style.transition='opacity 0.6s ease 0.25s';
+    cap.style.opacity='1';
+  });
+  let p = 0;
+  const iv = setInterval(()=>{
+    p += Math.random()*16 + 4;
+    if (p >= 100) { p = 100; clearInterval(iv); }
+    fill.style.width = p + '%';
+    if (p >= 100) {
+      setTimeout(()=>{
+        const pl = document.getElementById('preloader');
+        pl.style.transition = 'opacity 0.6s ease';
+        pl.style.opacity = '0';
+        setTimeout(()=>{ pl.style.display = 'none'; initAll(); }, 600);
+      }, 280);
+    }
+  }, reduced ? 30 : 70);
+})();
+
+// ===== CUSTOM CURSOR (quickSetter pattern) =====
+function initCursor(){
+  if (window.matchMedia('(pointer:coarse)').matches) return;
+  const c = document.getElementById('cursor');
+  const lbl = document.getElementById('cursorLabel');
+  const setX = gsap.quickSetter(c, 'x', 'px');
+  const setY = gsap.quickSetter(c, 'y', 'px');
+  const setLX = gsap.quickSetter(lbl, 'x', 'px');
+  const setLY = gsap.quickSetter(lbl, 'y', 'px');
+  let mx=0,my=0,cx=0,cy=0;
+  window.addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; });
+  gsap.ticker.add(()=>{
+    cx += (mx-cx)*0.22; cy += (my-cy)*0.22;
+    setX(cx); setY(cy); setLX(cx); setLY(cy+44);
+  });
+  document.querySelectorAll('a, button, input, [data-cursor]').forEach(el=>{
+    const label = el.getAttribute('data-cursor') || '';
+    el.addEventListener('mouseenter', ()=>{ c.classList.add('hover'); lbl.textContent = label; });
+    el.addEventListener('mouseleave', ()=>{ c.classList.remove('hover'); lbl.textContent = ''; });
+  });
+}
+
+// ===== LENIS =====
+let lenis;
+function initLenis(){
+  if (reduced) return;
+  lenis = new Lenis({ duration: 1.6, easing: t => 1 - Math.pow(1-t, 5), smooth: true, smoothTouch: false });
+  function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+}
+
+// ===== NAV SCROLL =====
+function initNav(){
+  const nav = document.getElementById('nav');
+  const onScroll = ()=>{ nav.classList.toggle('scrolled', window.scrollY > 30); };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+}
+
+// ===== HERO REVEAL =====
+function initHero(){
+  gsap.registerPlugin(ScrollTrigger);
+  if (reduced){
+    document.querySelectorAll('.hero-title .line-inner').forEach(el=>{ el.style.transform='none'; });
+    return;
+  }
+  const tl = gsap.timeline({ defaults:{ ease:'expo.out' }});
+  tl.to('.hero-eyebrow', { opacity:1, y:0, duration:0.8 })
+    .to('.hero-title .line-inner', { y:'0%', duration:1.2, stagger:0.12 }, '-=0.4')
+    .to('.hero-sub', { opacity:1, y:0, duration:1 }, '-=0.7')
+    .to('.score-card', { opacity:1, y:0, duration:1.1 }, '-=0.85')
+    .to('.hero-foot', { opacity:1, duration:0.9 }, '-=0.5');
+
+  // Parallax background — scrub 0.5 sweet spot
+  gsap.to('.hero-bg', {
+    yPercent: 18,
+    ease: 'none',
+    scrollTrigger: { trigger:'#hero', start:'top top', end:'bottom top', scrub: 0.5 }
+  });
+}
+
+// ===== SCORE WIDGET =====
+function initScore(){
+  const form = document.getElementById('scoreForm');
+  const loading = document.getElementById('scoreLoading');
+  const result = document.getElementById('scoreResult');
+  const bar = document.getElementById('loadBarFill');
+  const lines = loading.querySelectorAll('.load-line');
+  const num = document.getElementById('resultNum');
+  const verdict = document.getElementById('resultVerdict');
+
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    const biz = document.getElementById('biz').value.trim() || 'Your Business';
+    const city = document.getElementById('city').value.trim() || 'Your City';
+
+    form.style.display = 'none';
+    loading.style.display = 'flex';
+    bar.style.width = '0%';
+    lines.forEach(l=>l.classList.remove('active','done'));
+
+    // ---- MOCK: real implementation hits POST /api/score (see API notes below) ----
+    const stepDuration = reduced ? 200 : 1100;
+    const totalDuration = stepDuration * lines.length;
+    bar.style.transition = `width ${totalDuration}ms linear`;
+    requestAnimationFrame(()=>{ bar.style.width = '100%'; });
+
+    lines.forEach((line, i)=>{
+      setTimeout(()=>{ line.classList.add('active'); }, i * stepDuration);
+      setTimeout(()=>{ line.classList.add('done'); }, (i+1) * stepDuration);
+    });
+
+    setTimeout(()=>{
+      loading.style.display = 'none';
+      result.style.display = 'flex';
+      verdict.textContent = `Three competitors in ${city} are being recommended ahead of ${biz}. The good news: this is fixable in 30 days.`;
+      // count up
+      const target = 27;
+      const start = performance.now();
+      const dur = reduced ? 200 : 1600;
+      function tick(t){
+        const k = Math.min(1, (t-start)/dur);
+        const eased = 1 - Math.pow(1-k, 4);
+        num.textContent = Math.round(target * eased);
+        if (k < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      // bars
+      setTimeout(()=>{
+        document.querySelectorAll('.rbar-fill').forEach(b=>{
+          b.style.width = b.dataset.width + '%';
+        });
+      }, 400);
+    }, totalDuration + 200);
+  });
+}
+
+// ===== INIT =====
+function initAll(){
+  initLenis();
+  initNav();
+  initCursor();
+  initHero();
+  initScore();
+}
+
+window.addEventListener('load', ()=>{ if (window.ScrollTrigger) ScrollTrigger.refresh(); });
+</script>
+
+<!--
+================================================================
+// API INTEGRATION NOTES — AI VISIBILITY SCORE WIDGET
+================================================================
+
+The mock above simulates a 4.4s scoring run. To replace with real data:
+
+ENDPOINT
+  POST /api/score
+  body: { business: string, city: string, category?: string }
+  returns: {
+    score: 0-100,
+    breakdown: {
+      citations:        { found: number, total: number, weight: 0.35 },
+      schema:           { state: 'none'|'partial'|'full', weight: 0.20 },
+      answer_blocks:    { coverage: 0-1, weight: 0.20 },
+      competitor_lead:  { delta: integer, weight: 0.25 }   // negative = behind
+    },
+    competitors: [ { name, citations, platforms[] } ],   // top 3 in category
+    fix_plan_id: string                                  // hand off to /book
+  }
+
+BACKEND ORCHESTRATION (parallel, ~4–6s budget — matches the cinematic loading beat)
+  1. Category inference
+     - If category not supplied, call OpenAI/Anthropic with biz+city to infer
+       NAICS-style category. Cache by (biz+city) for 30d.
+  2. Citation probe — run 5 representative queries per platform via:
+       - OpenAI Chat Completions (gpt-4o-mini)        → ChatGPT proxy
+       - Anthropic Messages (claude-haiku)            → Claude proxy
+       - Perplexity API (sonar-small-online)          → returns real citations[]
+       - Google AI Overviews via SerpApi google_ai_overview engine
+       - Bing AI via Bing Web Search API + Copilot answer scrape
+       - Gemini via Google AI Studio API
+       - Grok via xAI API (when available; else skip & flag)
+     For each, check if business domain or name appears in the response /
+     citation list. Aggregate: citations.found / citations.total.
+  3. Schema audit
+     - Fetch business domain (resolve via Google Places API from biz+city)
+     - Run Schema.org validator (validator.schema.org JSON endpoint) on homepage
+     - Score: full = LocalBusiness + FAQPage + Service, partial = LocalBusiness
+       only, none = no JSON-LD detected.
+  4. Answer-block coverage
+     - Scrape top 10 pages of site, parse for Q&A pattern density + FAQPage
+       schema. Run Anthropic claude-haiku to classify "answer-readiness".
+  5. Competitor lead
+     - From step 2 results, count top-3 by citation share. Delta = (their
+       citations) − (this business citations).
+  6. Compose weighted score, store fix_plan_id (Postgres), return JSON.
+
+RATE LIMITING & ABUSE
+  - 1 free score per IP per 24h (Redis); subsequent require email.
+  - hCaptcha invisible on submit; verify server-side.
+  - 30s edge timeout; if any platform call times out, mark as 'unavailable'
+    in breakdown and exclude from weighted calc (re-weight remaining).
+
+CACHING
+  - 7-day cache key: sha256(lower(biz) + lower(city)). Aggressive caching is
+    fine here — AI answers move slowly week-to-week and this protects margins.
+
+UX HOOKS THE FRONTEND ALREADY EXPECTS
+  - lines[] = 4 platform-class probes (matches the 4 loading captions)
+  - target number 0-100 for the count-up
+  - 4 breakdown bars with data-width 0-100
+  - verdict string interpolates {biz} and {city}
+  - result.fix_plan_id → /book?plan={id}  (Tier 2 "Everywhere" preselected)
+
+COST PER SCORE (rough): $0.04–0.09 in API calls. Acceptable acquisition cost
+given competitor benchmark of 40–60% lead conversion from this widget.
+-->
+
+</body>
+</html>
